@@ -1,0 +1,983 @@
+/* ==========================================================================
+   RESET & CONFIGURAÇÕES GERAIS (TEMA ESCURO RESPONSIVO)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f172a; /* Fundo geral ultra dark */
+    color: #f8fafc;
+    display: flex;
+    width: 100vw;
+    height: 100vh; /* Força o app a ocupar exatamente a altura visível da tela */
+    overflow: hidden; /* Evita barras de rolagem duplas ou quebras na tela inteira */
+}
+
+/* Links e Botões Globais */
+button, a {
+    transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   BARRA LATERAL (SIDEBAR FLEXÍVEL)
+   ========================================================================== */
+.sidebar {
+    width: 280px;
+    min-width: 280px; /* Garante que a barra não seja esmagada com o zoom reduzido */
+    background-color: #1e293b; 
+    border-right: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Acompanha a altura total do body */
+}
+
+.sidebar-topo {
+    padding: 25px 20px;
+    border-bottom: 1px solid #334155;
+}
+
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.usuario-info .avatar {
+    font-size: 22px;
+    background: #334155;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.usuario-info h4 { 
+    font-size: 15px; 
+    color: #f8fafc; 
+    font-weight: bold; 
+}
+
+.usuario-info p { 
+    font-size: 12px; 
+    color: #64748b; 
+}
+
+.saldo-rapido {
+    background-color: #0f172a;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.saldo-rapido span {
+    font-size: 10px;
+    color: #64748b;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.saldo-rapido h3 { 
+    color: #38bdf8; 
+    font-size: 19px; 
+    font-weight: bold; 
+}
+
+/* Menu de Navegação com Rolagem Independente */
+.sidebar-menu {
+    flex: 1;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto; /* Cria scroll na barra se o zoom aumentar demais */
+}
+
+.btn-menu {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 12px 15px;
+    text-align: left;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-menu:hover {
+    background-color: #334155;
+    color: #fff;
+}
+
+.btn-menu.active {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+/* Rodapé da Sidebar */
+.sidebar-rodape {
+    padding: 15px;
+    border-top: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.btn-sair {
+    text-decoration: none;
+    padding: 12px 15px;
+    color: #f87171;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    text-align: left;
+}
+
+.btn-sair:hover { 
+    background-color: rgba(248, 113, 113, 0.1); 
+}
+
+/* ==========================================================================
+   CONTEÚDO DA DIREITA (CORPO FLUIDO COM SCROLL REAL)
+   ========================================================================== */
+.wrapper-conteudo {
+    flex: 1; /* Ocupa automaticamente toda a largura restante do monitor */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto; /* O scroll principal do sistema agora acontece de forma limpa aqui */
+    background-color: #0f172a;
+}
+
+.topo-global {
+    background-color: #1e293b;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+}
+
+.topo-global .titulo-pagina {
+    font-size: 17px;
+    font-weight: bold;
+    color: #f8fafc;
+}
+
+.topo-global .data-atual {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.container-interno {
+    padding: 30px 40px;
+    flex: 1;
+}
+
+/* ==========================================================================
+   ESTRUTURAS DE CARDS E CONTEÚDOS CENTRAIS
+   ========================================================================== */
+.cards-resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: #1e293b;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.card h3 { 
+    font-size: 11px; 
+    color: #94a3b8; 
+    text-transform: uppercase; 
+    margin-bottom: 8px; 
+    letter-spacing: 0.5px; 
+}
+
+.card .valor { 
+    font-size: 24px; 
+    font-weight: bold; 
+}
+
+/* Destaques laterais dos cards superiores */
+.card-saldo { border-left: 4px solid #10b981; }
+.card-investido { border-left: 4px solid #38bdf8; }
+.card-dividas { border-left: 4px solid #f87171; }
+
+/* Cores Utilitárias de Texto */
+.text-verde { color: #10b981; }
+.text-azul { color: #38bdf8; }
+.text-vermelho { color: #f87171; }
+.text-vermelho-suave { color: #f87171; }
+
+.painel-dark {
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+/* Controle de visibilidade das abas */
+.conteudo-aba { display: none; }
+.conteudo-aba.active { display: block; }
+
+/* ==========================================================================
+   ESTRUTURA DOS BLOCOS DE GRÁFICOS (ALINHADOS)
+   ========================================================================== */
+.grid-graficos {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card-grafico {
+    background-color: #1e293b;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    position: relative;
+}
+
+.card-grafico h3 {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.canvas-container {
+    position: relative;
+    width: 100%;
+    height: 260px; 
+}
+
+/* ==========================================================================
+   COMPONENTES INFERIORES (EXTRATO COMPACTO E ALERTAS)
+   ========================================================================== */
+.grid-home-inferior {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Listas internas */
+.lista-transacoes, .lista-alertas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* Itens de Extrato Redesenhados */
+.item-transacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0f172a; 
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.transacao-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.transacao-icone {
+    font-size: 18px;
+    background-color: #1e293b;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.transacao-detalhe h4 { 
+    font-size: 14px; 
+    color: #f8fafc; 
+    font-weight: 600; 
+}
+
+.transacao-detalhe span { 
+    font-size: 11px; 
+    color: #64748b; 
+    display: block;
+    margin-top: 2px;
+}
+
+.transacao-valor { 
+    font-weight: 700; 
+    font-size: 14px; 
+}
+
+/* Cards de Alertas Futuros Redesenhados */
+.card-alerta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0f172a;
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    border-left: 4px solid #f59e0b; 
+}
+
+.card-alerta.alerta-urgente {
+    border-left: 4px solid #ef4444; 
+}
+
+.alerta-info h4 { 
+    font-size: 14px; 
+    color: #f8fafc; 
+    font-weight: 600; 
+}
+
+.alerta-info span { 
+    font-size: 11px; 
+    color: #f59e0b; 
+    font-weight: 500; 
+    display: block;
+    margin-top: 2px;
+}
+
+.alerta-valor { 
+    font-weight: 700; 
+    font-size: 14px; 
+    color: #f8fafc; 
+}
+
+/* ==========================================================================
+   BOTÃO FLUTUANTE (FAB)
+   ========================================================================== */
+.fab-botao {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    background-color: #38bdf8; 
+    color: #0f172a;
+    border: none;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.fab-botao:hover {
+    transform: scale(1.1);
+    background-color: #0ea5e9;
+}
+
+/* ==========================================================================
+   ESTILIZAÇÃO DA ABA DE DESPESAS E RECEITAS & GAVETA LATERAL
+   ========================================================================== */
+
+/* Barra de ferramentas superior da tabela */
+.barra-ferramentas-tabela {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#pesquisa-transacao {
+    flex: 1;
+    min-width: 250px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 6px;
+    outline: none;
+}
+#pesquisa-transacao:focus { border-color: #38bdf8; }
+
+.filtros-rapidos {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-filtro {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-filtro:hover { background-color: #233147; color: #fff; }
+.btn-filtro.active { background-color: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+/* Botões Grandes Laterais */
+.btn-acao-rapida {
+    flex: 1;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.btn-verde-bg { background-color: #10b981; }
+.btn-verde-bg:hover { background-color: #059669; }
+.btn-vermelho-bg { background-color: #ef4444; }
+.btn-vermelho-bg:hover { background-color: #dc2626; }
+
+/* Tabela Avançada */
+.tabela-financeira {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+.tabela-financeira th, .tabela-financeira td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #334155;
+    white-space: nowrap;
+}
+
+.tabela-financeira th {
+    background-color: #0f172a;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.linha-registro:hover { background-color: rgba(51, 65, 85, 0.3); }
+
+/* Badges e Elementos Visuais da Tabela */
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.badge-variavel { background-color: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+.badge-fixa { background-color: rgba(168, 85, 247, 0.15); color: #c084fc; }
+
+.tags-tabela {
+    color: #38bdf8;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.visto-conciliacao {
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+}
+
+.btn-acao-tabela {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 0 3px;
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   GAVETA LATERAL DE CADASTRO (SLIDE-OVER PANEL - REDESENHADO)
+   ========================================================================== */
+.gaveta-container {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 2000;
+    display: none;
+}
+.gaveta-container.active { display: block; }
+
+.gaveta-overlay {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-color: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.gaveta-conteudo {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 100%;
+    max-width: 460px;
+    background-color: #1e293b;
+    border-left: 1px solid #334155;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.25s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.gaveta-header {
+    padding: 24px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e293b;
+}
+.gaveta-header h3 { 
+    font-size: 18px; 
+    font-weight: 700; 
+    letter-spacing: 0.5px;
+}
+
+.btn-fechar-gaveta {
+    background: none; 
+    border: none; 
+    color: #94a3b8; 
+    font-size: 22px; 
+    cursor: pointer;
+    line-height: 1;
+}
+.btn-fechar-gaveta:hover { color: #f8fafc; }
+
+/* ==========================================================================
+   FORMULÁRIO INTERNO DA GAVETA
+   ========================================================================== */
+.gaveta-form {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Alinhamento vertical perfeito entre os blocos */
+}
+
+/* Blocos de Linhas e Campos */
+.gaveta-form .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Espaço sutil entre o Label e o Input */
+    width: 100%;
+}
+
+.gaveta-form .campo-linha {
+    display: flex;
+    gap: 16px; /* Espaço entre campos lado a lado (Ex: Data e Conta) */
+    width: 100%;
+}
+
+.gaveta-form .campo-linha .campo {
+    flex: 1;
+}
+
+/* Estilização dos Inputs, Selects e File */
+.gaveta-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.gaveta-form input[type="text"],
+.gaveta-form input[type="number"],
+.gaveta-form input[type="date"],
+.gaveta-form select {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #0f172a; /* Input escuro para dar contraste */
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.gaveta-form input:focus, 
+.gaveta-form select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+}
+
+/* Customização para o input de arquivo (File) */
+.gaveta-form input[type="file"] {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 10px;
+    color: #94a3b8;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Container de Recorrência (Checkbox estilizado) */
+.container-switch-recorrencia {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #0f172a;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    margin-top: 5px;
+}
+
+.container-switch-recorrencia input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #38bdf8; /* Altera a cor do check para o azul do sistema */
+    cursor: pointer;
+}
+
+/* Botão de Envio de Dados */
+.btn-salvar-gaveta {
+    width: 100%;
+    background-color: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+
+.btn-salvar-gaveta:hover {
+    background-color: #0ea5e9;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   MELHORIAS DE USABILIDADE DA TABELA (ORDENAÇÃO E PAGINAÇÃO)
+   ========================================================================== */
+.coluna-ordenavel {
+    cursor: pointer;
+    user-select: none;
+}
+
+.coluna-ordenavel span {
+    font-size: 10px;
+    color: #64748b;
+    margin-left: 5px;
+}
+
+.coluna-ordenavel:hover color {
+    color: #38bdf8;
+}
+
+.rodape-tabela-paginacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    margin-top: 5px;
+    border-top: 1px solid #334155;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.botoes-paginacao {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-pag {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-pag:hover {
+    background-color: #233147;
+    color: #fff;
+}
+
+.btn-pag.active {
+    background-color: #38bdf8;
+    color: #0f172a;
+    border-color: #38bdf8;
+}
+
+/* ==========================================================================
+   BARRA DE PROGRESSO (TETO DE GASTOS) & LISTA DE CATEGORIAS
+   ========================================================================== */
+.barra-progresso-container {
+    width: 100%;
+    height: 8px;
+    background-color: #0f172a;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #334155;
+}
+
+.barra-progresso-preenchimento {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.lista-categorias-vert {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.lista-categorias-vert button {
+    width: 100%;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    padding: 12px 14px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f8fafc;
+    cursor: pointer;
+    font-size: 13px;
+    text-align: left;
+}
+
+.lista-categorias-vert button:hover {
+    border-color: #38bdf8;
+    background-color: rgba(56 189, 248, 0.1);
+}
+
+/* Botão Pagar Fatura interno do Card */
+.btn-pagar-fatura {
+    background-color: rgba(248, 250, 252, 0.1);
+    border: 1px solid rgba(248, 250, 252, 0.2);
+    color: #f8fafc;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-pagar-fatura:hover {
+    background-color: #10b981; /* Fica verde ao passar o mouse indicando pagamento */
+    border-color: #10b981;
+    color: #0f172a;
+}
+
+/* ==========================================================================
+   MELHORIA INDUSTRIAL DOS BOTÕES DE AÇÃO DA TABELA
+   ========================================================================== */
+.wrapper-acoes-tabela {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px; /* Afasta os botões milimetricamente */
+}
+
+.btn-acao-tabela {
+    background-color: #0f172a; /* Fundo escuro idêntico aos inputs */
+    border: 1px solid #334155;
+    color: #94a3b8;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.15s ease-in-out;
+}
+
+/* Hover específico para cada tomada de decisão financeira */
+.btn-acao-tabela.btn-antecipar:hover {
+    background-color: rgba(245, 158, 11, 0.15);
+    border-color: #f59e0b;
+    color: #f59e0b;
+    transform: scale(1.08);
+}
+
+.btn-acao-tabela.btn-editar:hover {
+    background-color: rgba(56, 189, 248, 0.15);
+    border-color: #38bdf8;
+    color: #38bdf8;
+    transform: scale(1.08);
+}
+
+.btn-acao-tabela.btn-excluir:hover {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: #ef4444;
+    color: #ef4444;
+    transform: scale(1.08);
+}
+
+/* ==========================================================================
+   MODAL DE ALERTA E CONFIRMAÇÃO CUSTOMIZADO
+   ========================================================================== */
+.modal-alert-container {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 3000; /* Fica por cima da gaveta lateral se necessário */
+    display: none; /* Controlado via JS */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.modal-alert-container.active { display: flex; }
+
+.modal-alert-overlay {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-color: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(6px); /* Efeito blur de alto padrão */
+}
+
+.modal-alert-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background-color: #1e293b; /* Fundo idêntico aos seus cards */
+    border: 1px solid #334155;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    animation: modalAlertIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalAlertIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-alert-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.modal-alert-header h3 {
+    font-size: 16px;
+    color: #f8fafc;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.btn-fechar-modal-alert {
+    background: none; border: none; color: #64748b; font-size: 18px; cursor: pointer;
+}
+.btn-fechar-modal-alert:hover { color: #f8fafc; }
+
+.modal-alert-body {
+    padding: 24px;
+}
+.modal-alert-body p {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.modal-alert-footer {
+    padding: 16px 24px;
+    background-color: #161e2e; /* Fundo ligeiramente mais escuro no rodapé */
+    border-top: 1px solid #334155;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Botões do Alerta */
+.btn-alert-primario, .btn-alert-secundario {
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-alert-primario {
+    background-color: #ef4444; /* Vermelho para ações destrutivas (excluir) */
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+.btn-alert-primario:hover { background-color: #dc2626; }
+
+.btn-alert-secundario {
+    background-color: #334155;
+    color: #94a3b8;
+    border: 1px solid #475569;
+}
+.btn-alert-secundario:hover {
+    background-color: #475569;
+    color: #f8fafc;
+}
+/* ==========================================================================
+   LINHA DO TEMPO: PREVISÃO DE LIBERAÇÃO DE RENDA
+   ========================================================================== */
+.bloco-linha-tempo {
+    flex: 1;
+    min-width: 280px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+.bloco-linha-tempo .data-badge {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bloco-linha-tempo h4 {
+    font-size: 14px;
+    color: #f8fafc;
+    font-weight: 600;
+}
+
+.bloco-linha-tempo p {
+    font-size: 13px;
+    font-weight: 700;
+}
